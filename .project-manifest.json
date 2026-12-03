@@ -1,0 +1,224 @@
+{
+  "name": "solo-0089-piste-tempo",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "actions",
+      "path": "domain/actions.js"
+    },
+    {
+      "id": "advance",
+      "path": "domain/advance.js"
+    },
+    {
+      "id": "boundaries",
+      "path": "domain/boundaries.js"
+    },
+    {
+      "id": "clock",
+      "path": "domain/clock.js"
+    },
+    {
+      "id": "energy",
+      "path": "domain/energy.js"
+    },
+    {
+      "id": "initial",
+      "path": "domain/initial.js"
+    },
+    {
+      "id": "legal-actions",
+      "path": "domain/legal-actions.js"
+    },
+    {
+      "id": "match-end",
+      "path": "domain/match-end.js"
+    },
+    {
+      "id": "motion",
+      "path": "domain/motion.js"
+    },
+    {
+      "id": "opponent",
+      "path": "domain/opponent.js"
+    },
+    {
+      "id": "presets",
+      "path": "domain/presets.js"
+    },
+    {
+      "id": "priority",
+      "path": "domain/priority.js"
+    },
+    {
+      "id": "reach",
+      "path": "domain/reach.js"
+    },
+    {
+      "id": "record",
+      "path": "domain/record.js"
+    },
+    {
+      "id": "replay",
+      "path": "domain/replay.js"
+    },
+    {
+      "id": "reset-strip",
+      "path": "domain/reset-strip.js"
+    },
+    {
+      "id": "resolution",
+      "path": "domain/resolution.js"
+    },
+    {
+      "id": "score",
+      "path": "domain/score.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "buttons",
+      "path": "ui/buttons.js"
+    },
+    {
+      "id": "decision",
+      "path": "ui/decision.js"
+    },
+    {
+      "id": "elements",
+      "path": "ui/elements.js"
+    },
+    {
+      "id": "local-input",
+      "path": "ui/local-input.js"
+    },
+    {
+      "id": "names",
+      "path": "ui/names.js"
+    },
+    {
+      "id": "piste",
+      "path": "ui/piste.js"
+    },
+    {
+      "id": "preset-control",
+      "path": "ui/preset-control.js"
+    },
+    {
+      "id": "replay-file",
+      "path": "ui/replay-file.js"
+    },
+    {
+      "id": "replay-strip",
+      "path": "ui/replay-strip.js"
+    },
+    {
+      "id": "scoreboard",
+      "path": "ui/scoreboard.js"
+    },
+    {
+      "id": "session",
+      "path": "ui/session.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "spacing",
+      "name": "步法控距",
+      "entry": "ui/app.js",
+      "steps": [
+        "在初始赛道选择逼近和保位",
+        "按同一拍的两个动作计算最终距离"
+      ],
+      "success": "按同一拍的两个动作计算最终距离",
+      "failure": "同拍交叉取消双方位移",
+      "verification": "npm run demo",
+      "module_ids": [
+        "actions",
+        "motion",
+        "advance"
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "封线裁决",
+      "entry": "ui/app.js",
+      "steps": [
+        "令一方封线并让另一方触及距离",
+        "挡住对手来点并改变后续先机"
+      ],
+      "success": "挡住对手来点并改变后续先机",
+      "failure": "超过触及距离时不会点亮",
+      "verification": "npm run demo",
+      "module_ids": [
+        "resolution",
+        "reach",
+        "priority"
+      ]
+    },
+    {
+      "id": "double",
+      "name": "双灯判分",
+      "entry": "ui/app.js",
+      "steps": [
+        "同一拍双方都完成探点",
+        "按拍前先机归属判分或空分"
+      ],
+      "success": "按拍前先机归属判分或空分",
+      "failure": "无先机双灯不判分",
+      "verification": "npm run demo",
+      "module_ids": [
+        "reach",
+        "resolution",
+        "score"
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "端线与体力",
+      "entry": "ui/app.js",
+      "steps": [
+        "回退越过己方端线或耗尽突进体力",
+        "判端线责任并按规则复位，体力限制下一次出招"
+      ],
+      "success": "判端线责任并按规则复位，体力限制下一次出招",
+      "failure": "双侧同越线不计分",
+      "verification": "npm run demo",
+      "module_ids": [
+        "boundaries",
+        "reset-strip",
+        "energy",
+        "legal-actions"
+      ]
+    },
+    {
+      "id": "rewind",
+      "name": "复盘与终局",
+      "entry": "ui/app.js",
+      "steps": [
+        "载入开局和连续动作并逐拍执行",
+        "复原出招、灯态、资源和比分"
+      ],
+      "success": "复原出招、灯态、资源和比分",
+      "failure": "拒绝非本局动作与终局续步",
+      "verification": "npm run demo",
+      "module_ids": [
+        "replay",
+        "record",
+        "match-end",
+        "advance"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "步法控距",
+      "封线裁决",
+      "双灯判分",
+      "端线与体力",
+      "复盘与终局"
+    ]
+  }
+}

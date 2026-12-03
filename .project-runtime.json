@@ -1,0 +1,32 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "workflow_checks": [
+    {
+      "workflow_id": "spacing",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "defense",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "double",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "edge",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "rewind",
+      "command": "npm run demo"
+    }
+  ]
+}
