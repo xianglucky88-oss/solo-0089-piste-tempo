@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>剑线节奏</title><link rel="stylesheet" href="./style.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>剑线节奏 · 短道连段赛</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
-<header><h1>剑线节奏</h1><div><label>赛道 <select id="preset"></select></label> <button id="newMatch">开新赛</button></div></header>
-<section class="arena" aria-label="当前交锋"><div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p></div></div><div id="piste" class="piste"></div><p id="decision" aria-live="polite"></p></section>
-<section class="play" aria-label="选择步法"><div id="moves"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p></details></section>
+<header><h1>剑线节奏</h1><div class="header-controls">
+<label>赛制 <select id="mode"><option value="classic">原赛制</option><option value="chain">短道连段赛</option></select></label>
+<label>赛道 <select id="preset"></select></label>
+<button id="newMatch">开新赛</button>
+</div></header>
+<section id="chainSetup" class="chain-setup" hidden aria-label="教练连段配置">
+  <h2>教练连段设定</h2>
+  <p class="setup-hint">开赛前为<strong>每侧</strong>各定一条由 2–4 段组成的连段：勾选每段允许的得分方式（探点单灯 / 突进单灯 / 先机赢双灯 / 对手单侧出界）；第 2 段起可限定与上一段最多相隔几拍，留空表示不限，空拍也占拍。前四拍示范中该选手实际得过分的方式，正赛不能再用于自己的连段。</p>
+  <div id="chainEditors" class="chain-editors"></div>
+</section>
+<section class="arena" aria-label="当前交锋"><div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p></div></div><div id="chainBoard" class="chain-board" hidden></div><div id="piste" class="piste"></div><p id="decision" aria-live="polite"></p></section>
+<section class="play" aria-label="选择步法"><div id="moves"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p><p>连段赛在短道 14 拍上进行：前四拍为示范，照常裁决、计示范分并复位，示范分达到 3 分胜也继续打满四拍；第五拍起接续示范末的站位、体力与先机。正赛中，裁决方式未在该侧示范得分中出现且被某段接受，即记为有效成绩并按得分复位；其余单灯或先机判分按未得分的实际局面续拍，端线仍复位。各段须落在先后不同的拍次，同一条连段不得重复同一种方式；对手拿到有效成绩后，旧成绩会被切断；间隔过期或被切断时进度回退到最长可用前缀。先完成整条者当拍获胜，同拍并列按第一段起的拍号逐段比较；第 14 拍完成也算胜，无人完成即和局。</p></details></section>
 <section class="replay"><label>复盘 <input id="frame" type="range" min="0" value="0"></label><output id="frameLabel"></output><button id="live">回到实况</button><button id="save">存录像</button><label>读录像 <input id="file" type="file" accept=".json"></label><p id="error" role="alert"></p></section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

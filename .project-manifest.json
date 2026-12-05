@@ -121,6 +121,30 @@
     {
       "id": "session",
       "path": "ui/session.js"
+    },
+    {
+      "id": "exchange",
+      "path": "domain/exchange.js"
+    },
+    {
+      "id": "chain",
+      "path": "domain/chain.js"
+    },
+    {
+      "id": "chain-match",
+      "path": "domain/chain-match.js"
+    },
+    {
+      "id": "domain-index",
+      "path": "domain/index.js"
+    },
+    {
+      "id": "chain-setup",
+      "path": "ui/chain-setup.js"
+    },
+    {
+      "id": "chain-board",
+      "path": "ui/chain-board.js"
     }
   ],
   "workflows": [
@@ -218,7 +242,10 @@
       "封线裁决",
       "双灯判分",
       "端线与体力",
-      "复盘与终局"
+      "复盘与终局",
+      "短道示范四拍与方式禁用",
+      "连段接段、间隔回退与对手切断",
+      "同拍逐段拍号择优与连段录像"
     ]
   }
 }
