@@ -1,7 +1,11 @@
 import { actions, actionIds } from '../domain/actions.js';
 import { legalActions } from '../domain/legal-actions.js';
+
 export function drawButtons(container, frame, inReview, choose) {
-  const available = inReview ? [] : legalActions(frame, 0);
+  const state = frame.state;
+  // 加赛第二场玩家站在物理右侧（side 1）；其余阶段玩家在左（side 0）。
+  const playerSide = frame.orientation === 'playerRight' ? 1 : 0;
+  const available = inReview ? [] : legalActions(state, playerSide);
   container.replaceChildren(...actionIds.map(id => {
     const button = document.createElement('button');
     const action = actions[id];

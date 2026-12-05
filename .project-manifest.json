@@ -43,6 +43,18 @@
       "path": "domain/opponent.js"
     },
     {
+      "id": "campaign",
+      "path": "domain/campaign.js"
+    },
+    {
+      "id": "playoff",
+      "path": "domain/playoff.js"
+    },
+    {
+      "id": "playoff-ai",
+      "path": "domain/playoff-ai.js"
+    },
+    {
       "id": "presets",
       "path": "domain/presets.js"
     },
@@ -209,6 +221,29 @@
         "record",
         "match-end",
         "advance"
+      ]
+    },
+    {
+      "id": "playoff",
+      "name": "换侧加赛",
+      "entry": "ui/app.js",
+      "steps": [
+        "正赛打平后按指定开线格、起始体力与每场拍数进入两场加赛",
+        "第一场玩家站左用原电脑策略，第二场玩家站右用最坏反制下的最高保证净胜策略",
+        "按物理实际侧裁判并记给实际参赛者，第二场结束后按两场总分判胜平负",
+        "v2 录像从正赛开头回放完整时间线并拒绝错位换场与超界设置"
+      ],
+      "success": "验收脚本中左格五右格八、体力三四、两场两拍：第一场电脑带一分，第二场首拍后玩家持右侧先机，末拍电脑选封线；改试双探点后整对 1:1 打平",
+      "failure": "正赛未平不换场、错位换场、格位超出赛道或拍数不符的录像被拒绝",
+      "verification": "npm run demo",
+      "module_ids": [
+        "playoff",
+        "playoff-ai",
+        "campaign",
+        "record",
+        "replay",
+        "advance",
+        "opponent"
       ]
     }
   ],

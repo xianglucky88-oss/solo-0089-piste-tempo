@@ -2,31 +2,71 @@ import { elements as ui } from './elements.js';
 import { freshSession } from './session.js';
 import { drawButtons } from './buttons.js';
 import { drawPiste } from './piste.js';
-import { drawScore } from './scoreboard.js';
+import { drawScore, drawPhaseBanner } from './scoreboard.js';
 import { drawDecision } from './decision.js';
 import { drawReplay } from './replay-strip.js';
-import { localExchange } from './local-input.js';
+import { submitPlayerAction } from '../domain/campaign.js';
 import { openReplay, saveReplay } from './replay-file.js';
-import { putPresets } from './preset-control.js';
-let session = freshSession('standard');
-let revision = 0;
+import { putPresets, syncPlayoffConfig, setConfigEnabled, readPlayoffSettings } from './preset-control.js';
+
 putPresets(ui.preset);
+syncPlayoffConfig(ui);
+
+function createInitialSession() {
+  try {
+    return freshSession(ui.preset.value, readPlayoffSettings(ui));
+  } catch (error) {
+    ui.setupError.textContent = `加赛设置无效 · ${error.message}`;
+    return freshSession(ui.preset.value, { enabled: false });
+  }
+}
+
+let session = createInitialSession();
+let revision = 0;
+
 function paint() {
-  const { state, event } = session.frames[session.cursor];
-  drawPiste(ui.piste, state, event);
-  drawScore(ui,state);
-  drawDecision(ui.decision,event);
-  drawReplay(ui,session);
-  drawButtons(ui.moves,state,session.cursor !== session.frames.length - 1, id => {
+  const frame = session.frames[session.cursor];
+  drawPiste(ui.piste, frame);
+  drawScore(ui, session, frame);
+  drawPhaseBanner(ui, session, frame);
+  drawDecision(ui.decision, frame);
+  drawReplay(ui, session);
+  const reviewing = session.cursor !== session.frames.length - 1;
+  drawButtons(ui.moves, frame, reviewing, id => {
     revision += 1;
-    localExchange(session,id);
+    try {
+      submitPlayerAction(session, id);
+    } catch (error) {
+      ui.error.textContent = error.message;
+      return;
+    }
+    ui.error.textContent = '';
+    session.cursor = session.frames.length - 1;
     paint();
   });
 }
-ui.newMatch.onclick = () => { revision += 1; session = freshSession(ui.preset.value); ui.error.textContent = ''; paint(); };
+
+ui.newMatch.onclick = () => {
+  revision += 1;
+  let next;
+  try {
+    next = freshSession(ui.preset.value, readPlayoffSettings(ui));
+  } catch (error) {
+    ui.setupError.textContent = `加赛设置无效 · ${error.message}`;
+    return; // 设置无效时保留当前对局
+  }
+  ui.setupError.textContent = '';
+  ui.error.textContent = '';
+  session = next;
+  paint();
+};
+ui.preset.onchange = () => syncPlayoffConfig(ui);
+ui.playoffEnabled.onchange = () => setConfigEnabled(ui, ui.playoffEnabled.checked);
 ui.frame.oninput = () => { session.cursor = Number(ui.frame.value); paint(); };
 ui.live.onclick = () => { session.cursor = session.frames.length - 1; paint(); };
-ui.save.onclick = () => saveReplay(session);
+ui.save.onclick = () => {
+  try { saveReplay(session); } catch (error) { ui.error.textContent = `保存失败 · ${error.message}`; }
+};
 ui.file.onchange = async () => {
   const token = ++revision;
   try {

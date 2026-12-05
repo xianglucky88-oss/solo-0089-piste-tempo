@@ -21,11 +21,12 @@ export function advance(state, player, opponent) {
   const range = boundary ? [false, false] : threats(steps, positions);
   const result = boundary ? { ...boundary, lamps: [false, false] } : resolveLights(range, selected, state.priority);
   const reset = result.reset || result.point !== null;
+  const restart = state.restart ?? opening(state.rules);
   const next = {
     ...state,
     score: addPoint(state.score, result.point),
     tick: nextTick(state.tick),
-    ...(reset ? opening(state.rules) : {
+    ...(reset ? { ...restart } : {
       positions,
       energy: steps.map((step, side) => nextEnergy(state.energy[side], step)),
       priority: claimPriority(state.priority, selected, range),

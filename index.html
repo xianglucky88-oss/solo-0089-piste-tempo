@@ -2,7 +2,24 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>剑线节奏</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
 <header><h1>剑线节奏</h1><div><label>赛道 <select id="preset"></select></label> <button id="newMatch">开新赛</button></div></header>
-<section class="arena" aria-label="当前交锋"><div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p></div></div><div id="piste" class="piste"></div><p id="decision" aria-live="polite"></p></section>
-<section class="play" aria-label="选择步法"><div id="moves"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p></details></section>
+<section class="setup" aria-label="换侧加赛设置">
+  <label class="toggle"><input id="playoffEnabled" type="checkbox"> 正赛打平后进行换侧加赛</label>
+  <div id="playoffConfig" class="playoff-config">
+    <label>左开线格 <select id="cfgLeftCell" aria-label="左开线格"></select></label>
+    <label>右开线格 <select id="cfgRightCell" aria-label="右开线格"></select></label>
+    <label>左格体力 <select id="cfgLeftEnergy" aria-label="左侧开线格起始体力"></select></label>
+    <label>右格体力 <select id="cfgRightEnergy" aria-label="右侧开线格起始体力"></select></label>
+    <label>每场拍数 <select id="cfgBeats" aria-label="每场拍数"></select></label>
+    <span class="setup-hint">格号按赛道从左到右为第 1–N 格；设置在「开新赛」时生效，仅正赛打平才使用。</span>
+  </div>
+  <p id="setupError" class="setup-error" role="alert"></p>
+</section>
+<section class="arena" aria-label="当前交锋">
+  <div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p></div></div>
+  <p id="phaseBanner" class="phase-banner" aria-live="polite"></p>
+  <div id="piste" class="piste"></div>
+  <p id="decision" aria-live="polite"></p>
+</section>
+<section class="play" aria-label="选择步法"><div id="moves"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p><p>换侧加赛：正赛打平后启用，共两场、每场 1–3 拍且打满，正赛分不带入。第一场你站左、沿用原电脑策略；第二场你站右，电脑按最坏反制下的最高保证净胜选出招。两场都用指定开线格与各格起始体力，复位也回到该设置；灯与退线按身体实际所在侧裁判，分记给实际参赛者，第二场结束后按两场总分判胜平负。</p></details></section>
 <section class="replay"><label>复盘 <input id="frame" type="range" min="0" value="0"></label><output id="frameLabel"></output><button id="live">回到实况</button><button id="save">存录像</button><label>读录像 <input id="file" type="file" accept=".json"></label><p id="error" role="alert"></p></section>
 </main><script type="module" src="./ui/app.js"></script></body></html>
