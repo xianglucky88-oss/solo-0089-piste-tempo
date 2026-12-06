@@ -31,6 +31,10 @@
       "path": "domain/legal-actions.js"
     },
     {
+      "id": "loan",
+      "path": "domain/loan.js"
+    },
+    {
       "id": "match-end",
       "path": "domain/match-end.js"
     },
@@ -89,6 +93,10 @@
     {
       "id": "elements",
       "path": "ui/elements.js"
+    },
+    {
+      "id": "explorer",
+      "path": "ui/explorer.js"
     },
     {
       "id": "local-input",
@@ -194,6 +202,25 @@
       ]
     },
     {
+      "id": "borrowedDrive",
+      "name": "借力突进",
+      "entry": "ui/app.js",
+      "steps": [
+        "借支席体力差一至两点时申请借支突进",
+        "按公开局面核对三拍内还清的保证后放行或分别提示拒绝"
+      ],
+      "success": "蓄势且对手未亮灯的拍次以一点回复抵债，期限内还清",
+      "failure": "额度已用、缺口越界或无法保证还款分别提示；超期或终局仍欠额判负",
+      "verification": "npm run demo",
+      "module_ids": [
+        "loan",
+        "advance",
+        "energy",
+        "legal-actions",
+        "explorer"
+      ]
+    },
+    {
       "id": "rewind",
       "name": "复盘与终局",
       "entry": "ui/app.js",
@@ -218,6 +245,7 @@
       "封线裁决",
       "双灯判分",
       "端线与体力",
+      "借力突进",
       "复盘与终局"
     ]
   }

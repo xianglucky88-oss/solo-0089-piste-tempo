@@ -5,7 +5,7 @@ export async function openReplay(file) {
   return { ...item, cursor: item.frames.length - 1 };
 }
 export function saveReplay(session) {
-  const href = URL.createObjectURL(new Blob([JSON.stringify(record(session.preset, session.commands), null, 2)], {type:'application/json'}));
+  const href = URL.createObjectURL(new Blob([JSON.stringify(record(session.preset, session.commands, session.seat ?? 0), null, 2)], {type:'application/json'}));
   const anchor = document.createElement('a');
   anchor.href = href;
   anchor.download = 'piste-exchanges.json';

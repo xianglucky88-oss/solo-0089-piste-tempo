@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>剑线节奏</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
-<header><h1>剑线节奏</h1><div><label>赛道 <select id="preset"></select></label> <button id="newMatch">开新赛</button></div></header>
-<section class="arena" aria-label="当前交锋"><div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p></div></div><div id="piste" class="piste"></div><p id="decision" aria-live="polite"></p></section>
-<section class="play" aria-label="选择步法"><div id="moves"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p></details></section>
+<header><h1>剑线节奏</h1><div><label>赛道 <select id="preset"></select></label> <label>借支席 <select id="loanSeat"><option value="0">你</option><option value="1">对手</option></select></label> <button id="newMatch">开新赛</button></div></header>
+<section class="arena" aria-label="当前交锋"><div class="score"><output id="score"></output><div><p id="status"></p><p id="energy"></p><p id="loan"></p></div></div><div id="piste" class="piste"></div><p id="decision" aria-live="polite"></p></section>
+<section class="play" aria-label="选择步法"><div id="moves"></div><p id="loanMsg" role="alert"></p><div id="explorer"></div><details><summary>交锋规则</summary><p>探点与突进可在两格内亮灯。封线挡住来点并取得下拍先机；逼近也可抢先机。双方同时亮灯时只有本拍开始时占先者得分。跨过自己身后的端线会丢分。得分或双方都越线后，从开线位置重新开始。</p><p>标准道每场指定一个借支席，可借支 1 至 2 点体力出一次突进。借支当拍不能还，接下来三拍内须以蓄势还债（对手当拍亮灯则该拍还款无效，拉开不能还债），还债时回复中的一点抵欠额。期限已过或比赛结束仍有欠额的，借支席判负，即使刚拿到制胜分也一样。</p></details></section>
 <section class="replay"><label>复盘 <input id="frame" type="range" min="0" value="0"></label><output id="frameLabel"></output><button id="live">回到实况</button><button id="save">存录像</button><label>读录像 <input id="file" type="file" accept=".json"></label><p id="error" role="alert"></p></section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

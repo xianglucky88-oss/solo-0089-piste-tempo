@@ -1,4 +1,4 @@
 import { createMatch } from '../domain/initial.js';
-export function freshSession(preset) {
-  return { preset, commands: [], frames: [{ state:createMatch(preset), event:null }], cursor:0 };
+export function freshSession(preset, seat = 0) {
+  return { preset, seat, commands: [], frames: [{ state:createMatch(preset, { seat }), event:null }], cursor:0 };
 }
